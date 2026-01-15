@@ -1,0 +1,2704 @@
+{
+    "scenes": [
+        {
+            "id": "execution1",
+            "background": "bg/library.png",
+            "objects": [],
+            "dialogue": [
+                {
+                    "type": "box",
+                    "visible": true,
+                    "x": "0%",
+                    "y": "0%",
+                    "z": "1",
+                    "width": "100%",
+                    "content": "<strong>Week 3</strong> | Blackwell Academy, Library",
+                    "answer_options": [
+                        {
+                            "type": "next",
+                            "events": [
+                                {
+                                    "type": "goto_scene",
+                                    "target": "execution2",
+                                    "animate": true        
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "execution2",
+            "background": "bg/library.png",
+            "objects": [
+                {
+                    "id": "plannertimer",
+                    "type": "plannertimer",
+                    "x": "0%",
+                    "y": "0%",
+                    "z": "1",
+                    "width": "100%",
+                    "visible": false,
+                    "step": 14,
+                    "objects": [
+                        {
+                            "id": "periods",
+                            "type": "periods",
+                            "visible": true,
+                            "objects": [
+                                {
+                                    "id": "week1",
+                                    "display_caption": "Week 1",
+                                    "duration": 100000,
+                                    "finished_actions": {
+                                        "events": [
+                                            {
+                                                "type": "set_variable",
+                                                "variable": "is_running_week2",
+                                                "value": true
+                                            }
+                                        ]
+                                    }
+                                },
+                                {
+                                    "id": "week2",
+                                    "display_caption": "Week 2",
+                                    "duration": 100000,
+                                    "finished_actions": {
+                                        "events": [
+                                            {
+                                                "type": "set_variable",
+                                                "variable": "reserved_value_week3",
+                                                "value": 50000
+                                            },
+                                            {
+                                                "type": "set_variable",
+                                                "variable": "reserved_value_week4",
+                                                "value": 60000
+                                            },
+                                            {
+                                                "type": "goto_dialogue",
+                                                "target": "other_courses_explanation",
+                                                "keep_others": false
+                                            }
+                                        ]
+                                    }
+                                },
+                                {
+                                    "id": "week3",
+                                    "display_caption": "Week 3",
+                                    "duration": 100000,
+                                    "exceed_reserved_value_actions": {
+                                        "events": [
+                                            {
+                                                "type": "goto_dialogue",
+                                                "target": "exceeded_time_week3",
+                                                "keep_others": false
+                                            },
+                                            {
+                                                "type": "set_variable",
+                                                "variable": "is_running_week3",
+                                                "value": false
+                                            }
+                                        ]
+                                    },
+                                    "finished_actions": {
+                                        "events": [
+                                            {
+                                                "type": "set_variable",
+                                                "variable": "is_running_week4",
+                                                "value": true
+                                            },
+                                            {
+                                                "type": "show_object",
+                                                "target": "future_task"
+                                            }
+                                        ]
+                                    }
+                                },
+                                {
+                                    "id": "week4",
+                                    "display_caption": "Week 4",
+                                    "duration": 100000,
+                                    "exceed_reserved_value_actions": {
+                                        "events": [
+                                            {
+                                                "type": "goto_dialogue",
+                                                "target": "exceeded_time_week4",
+                                                "keep_others": false
+                                            },
+                                            {
+                                                "type": "set_variable",
+                                                "variable": "is_running_week4",
+                                                "value": false
+                                            }
+                                        ]
+                                    },
+                                    "finished_actions": {
+                                        "events": [
+                                            {
+                                                "type": "goto_scene",
+                                                "target": "epilogue_julia"
+                                            }
+                                        ]
+                                    }
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "id": "contact_menu",
+                    "type": "sprite",
+                    "image": "/tools/contact.svg",
+                    "visible": false,
+                    "x": "2%",
+                    "y": "30%",
+                    "z": "1",
+                    "width": "5%",
+                    "events": [
+                        {
+                            "type": "show_object",
+                            "target": "contact_tasks",
+                            "animate": true
+                        },
+                        {
+                            "type": "hide_object",
+                            "target": "project_tasks",
+                            "animate": true
+                        }                  
+                    ]
+                },
+                {
+                    "id": "project_menu",
+                    "type": "sprite",
+                    "image": "/tools/write.svg",
+                    "visible": true,
+                    "x": "2%",
+                    "y": "18%",
+                    "z": "1",
+                    "width": "5%",
+                    "events": [
+                        {
+                            "type": "show_object",
+                            "target": "project_tasks",
+                            "animate": true
+                        },
+                        {
+                            "type": "hide_object",
+                            "target": "contact_tasks",
+                            "animate": true
+                        }              
+                    ]
+                },
+                {
+                    "id": "contact_teacher_button",
+                    "type": "sprite",
+                    "image": "/tools/teacher.svg",
+                    "visible": false,
+                    "x": "2%",
+                    "y": "42%",
+                    "z": "1",
+                    "width": "5%",
+                    "events": [
+                        {
+                            "type": "show_object",
+                            "target": "contact_teacher"
+                        },
+                        {
+                            "type": "hide_object",
+                            "target": "contact_tasks",
+                            "animate": true
+                        },
+                        {
+                            "type": "hide_object",
+                            "target": "project_tasks",
+                            "animate": true
+                        },
+                        {
+                            "type": "set_variable",
+                            "variable": "step_plannertimer",
+                            "value": 5
+                        }               
+                    ]
+                },
+                {
+                    "id": "contact_tasks",
+                    "visible": false,
+                    "type": "tasklist",
+                    "content": "To-Contact",
+                    "x": "34%",
+                    "y": "27%",
+                    "z": "1",
+                    "width": "40%",
+                    "answer_options": [
+                        {
+                            "content": "Fetch characters from Cesare",
+                            "done_condition": "variables.characters_asked_first_time == true",
+                            "next_instruction": "[ Integrate into outline when received ]",
+                            "disabled": {
+                                "condition": "variables.characters_done == true || (!variables.characters_done && !variables.character_task)",
+                                "explanation": "[ First, finish your own characters ]"
+                            },
+                            "events": [
+                                {
+                                    "type": "set_variable",
+                                    "variable": "step_plannertimer",
+                                    "value": 5
+                                },
+                                {
+                                    "type": "show_object",
+                                    "target": "fetch_characters1" 
+                                }                               
+                            ]
+                        },
+                        {
+                            "content": "Ask Cesare again about the characters",
+                            "condition": "variables.characters_asked_first_time == true",
+                            "done_condition": "variables.characters_asked_seccond_time == true",
+                            "next_instruction": "[ Integrate into outline when received ]",
+                            "disabled": {
+                                "condition": "variables.characters_second_fetch == true",
+                                "explanation": "[ Wait for Cesare to complete the characters ]"
+                            },
+                            "events": [
+                                {
+                                    "type": "set_variable",
+                                    "variable": "step_plannertimer",
+                                    "value": 5
+                                },
+                                {
+                                    "type": "show_object",
+                                    "target": "fetch_characters2" 
+                                }
+                            ]
+                        },
+                        {
+                            "content": "Fetch events from Julian",
+                            "done_condition": "variables.events_asked_first_time == true",
+                            "next_instruction": "[ Integrate into outline when received ]",
+                            "disabled": {
+                                "condition": "variables.outline_done == true",
+                                "explanation": "[ First, write the outline ]"
+                            },
+                            "events": [
+                                {
+                                    "type": "set_variable",
+                                    "variable": "step_plannertimer",
+                                    "value": 5
+                                },
+                                {
+                                    "type": "show_object",
+                                    "target": "fetch_events1" 
+                                }
+                            ]
+                        },
+                        {
+                            "content": "Ask Julian again about the events.",
+                            "condition": "variables.events_asked_first_time == true",
+                            "done_condition": "variables.events_asked_second_time == true",
+                            "next_instruction": "[ Integrate into outline when received ]",
+                            "disabled": {
+                                "condition": "variables.events_second_fetch == true",
+                                "explanation": "[ Give Julian some time to finish the events ]"
+                            },
+                            "events": [
+                                {
+                                    "type": "set_variable",
+                                    "variable": "step_plannertimer",
+                                    "value": 5
+                                },
+                                {
+                                    "type": "show_object",
+                                    "target": "fetch_events2" 
+                                }
+                            ]
+                        },
+                        {
+                            "content": "Contact Lisa about the behaviour of Julian and problems of Cesare.",
+                            "condition": "variables.characters_asked_seccond_time == true && variables.events_asked_second_time == true",
+                            "done_condition": "variables.task_redevision == true",
+                            "next_instruction": "[ Afterswards, execute the plan as you decided with Lisa ]",
+                            "disabled": {
+                                "condition": "variables.characters_asked_seccond_time == true",
+                                "explanation": "[ First, ask Cesare again about the characters. ]"
+                            },
+                            "events": [
+                                {
+                                    "type": "set_variable",
+                                    "variable": "step_plannertimer",
+                                    "value": 5
+                                },
+                                {
+                                    "type": "show_object",
+                                    "target": "lisa_problems" 
+                                }
+                            ]
+                        },
+                        {
+                            "content": "Contact Lisa about events (10t)",
+                            "done_condition": "variables.events_received == true",
+                            "next_instruction": "[ Next, integrate the events into the outline ]",
+                            "condition": "variables.task_redevision == true",
+                            "disabled": {
+                                "condition": "variables.some_events_done == true",
+                                "explanation": "[ First, write some events by yourself ]"
+                            },
+                            "events": [
+                                {
+                                    "type": "set_variable",
+                                    "variable": "events_received",
+                                    "value": true
+                                },
+                                {
+                                    "type": "set_variable",
+                                    "variable": "change_plannertimer",
+                                    "value": 10000
+                                }
+                            ]
+                        },
+                        {
+                            "content": "Send outline to Lisa",
+                            "done_condition": "variables.outline_send == true",
+                            "next_instruction": "[ The end of the academic period ]",
+                            "disabled": {
+                                "condition": "variables.outline_done == true && variables.characters_integrated == true && variables.events_integrated == true",
+                                "explanation": "[ First, write the outline and integrate characters and events ]"
+                            },
+                            "events": [
+                                {
+                                    "type": "set_variable",
+                                    "variable": "outline_send",
+                                    "value": true
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "id": "project_tasks",
+                    "visible": false,
+                    "type": "tasklist",
+                    "content": "To-Do",
+                    "x": "34%",
+                    "y": "27%",
+                    "z": "1",
+                    "width": "40%",
+                    "answer_options": [
+                        {
+                            "content": "Write outline (60t)",
+                            "done_condition": "variables.outline_done == true",
+                            "next_instruction": "[ Send outline to Lisa, when done ]",
+                            "events": [
+                                {
+                                    "type": "set_variable",
+                                    "variable": "outline_done",
+                                    "value": true
+                                },
+                                {
+                                    "type": "set_variable",
+                                    "variable": "change_plannertimer",
+                                    "value": 60000
+                                }
+                            ]
+                        },
+                        {
+                            "content": "Write characters (30t)",
+                            "done_condition": "variables.characters_done == true",
+                            "next_instruction": "[ Integrate in outline when done ]",
+                            "condition": "variables.character_task == true",
+                            "events": [
+                                {
+                                    "type": "set_variable",
+                                    "variable": "characters_done",
+                                    "value": true
+                                },
+                                {
+                                    "type": "set_variable",
+                                    "variable": "change_plannertimer",
+                                    "value": 30000
+                                }
+                            ]
+                        },
+                        {
+                            "content": "Write Cesare's characters (30t)",
+                            "done_condition": "variables.characters_extra_done == true",
+                            "next_instruction": "[ Integrate in outline when done ]",
+                            "condition": "variables.characters_asked_seccond_time == true",
+                            "events": [
+                                {
+                                    "type": "set_variable",
+                                    "variable": "characters_extra_done",
+                                    "value": true
+                                },
+                                {
+                                    "type": "set_variable",
+                                    "variable": "change_plannertimer",
+                                    "value": 30000
+                                }
+                            ]
+                        },
+                        {
+                            "content": "Write some events(20t)",
+                            "done_condition": "variables.some_events_done == true",
+                            "next_instruction": "[ Integrate in outline when done ]",
+                            "condition": "variables.task_redevision == true",
+                            "events": [
+                                {
+                                    "type": "set_variable",
+                                    "variable": "some_events_done",
+                                    "value": true
+                                },
+                                {
+                                    "type": "set_variable",
+                                    "variable": "change_plannertimer",
+                                    "value": 20000
+                                }
+                            ]
+                        },
+                        {
+                            "content": "Integrate events (20t)",
+                            "done_condition": "variables.events_integrated == true",
+                            "condition": "!variables.task_redevision",
+                            "disabled": {
+                                "condition": "variables.events_received == true",
+                                "explanation": "[ First, fetch events from Julian. ]"
+                            }
+                        },
+                        {
+                            "content": "Integrate events (20t)",
+                            "done_condition": "variables.events_integrated == true",
+                            "next_instruction": "[ Send outline to Lisa when done ]",
+                            "condition": "variables.task_redevision == true",
+                            "disabled": {
+                                "condition": "variables.events_received == true",
+                                "explanation": "[ First, fetch events from Lisa. ]"
+                            },
+                            "events": [
+                                {
+                                    "type": "set_variable",
+                                    "variable": "events_integrated",
+                                    "value": true
+                                },
+                                {
+                                    "type": "set_variable",
+                                    "variable": "change_plannertimer",
+                                    "value": 20000
+                                }
+                            ]
+                        },
+                        {
+                            "content": "Integrate characters (20t)",
+                            "done_condition": "variables.characters_integrated == true",
+                            "condition": "!variables.characters_asked_seccond_time",
+                            "disabled": {
+                                "condition": "variables.characters_received == true",
+                                "explanation": "[ First, fetch characters from Cesare. ]"
+                            }
+                        },
+                        {
+                            "content": "Integrate characters (20t)",
+                            "done_condition": "variables.characters_integrated == true",
+                            "next_instruction": "[ Send outline to Lisa when done ]",
+                            "condition": "variables.characters_asked_seccond_time == true",
+                            "disabled": {
+                                "condition": "variables.characters_extra_done == true",
+                                "explanation": "[ First, write the characters from Cesare. ]"
+                            },
+                            "events": [
+                                {
+                                    "type": "set_variable",
+                                    "variable": "characters_integrated",
+                                    "value": true
+                                },
+                                {
+                                    "type": "set_variable",
+                                    "variable": "change_plannertimer",
+                                    "value": 20000
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "id": "fetch_characters1",
+                    "type": "scrollingdialogue",
+                    "x": "20%",
+                    "y": "23%",
+                    "z": "10",                    
+                    "width": "60%",
+                    "height": "70%",
+                    "visible": false,
+                    "objects": [
+                        {
+                            "id": "top",
+                            "type": "sprite",
+                            "width": "88%",
+                            "visible": true,
+                            "text": "<h1>Phone is ringing...</h1><p style='font-size: 1.2vw'>While waiting for Cesare to answer your call, you remember that he was struggeling with his mental health.</p>"
+                        },
+                        {
+                            "id": "avatars",
+                            "type": "avatars",
+                            "visible": true,
+                            "objects": [
+                                {
+                                    "id": "student",
+                                    "name": "student",
+                                    "img": "/project/img/avatars/student.png"
+                                },
+                                {
+                                    "id": "cesare",
+                                    "name": "cesare",
+                                    "img": "/project/img/avatars/cesare.png",
+                                    "visible": false
+                                }
+                            ]
+                        },
+                        {
+                            "id": "texts",
+                            "type": "texts",
+                            "text_size": "15px",
+                            "width": "90%",
+                            "height": "80%",
+                            "background": "#DDFFE0",
+                            "visible": true,
+                            "dialogue": [
+                                {
+                                    "id": "sp_cesare1",
+                                    "type": "speech",
+                                    "visible": false,
+                                    "content": "Hi! What's up!",
+                                    "name": "Cesare",
+                                    "name_color": "#116592",
+                                    "avatar_id": "cesare"
+                                },
+                                {
+                                    "id": "sp_student1",
+                                    "type": "speech",
+                                    "visible": false,
+                                    "content": "Hi!",
+                                    "name": "You",
+                                    "name_color": "#6143CF",
+                                    "avatar_id": "student",
+                                    "is_player": true
+                                },
+                                {
+                                    "id": "sp_student2",
+                                    "type": "speech",
+                                    "visible": false,
+                                    "content": "Do you have finished the characters already by any chance?",
+                                    "name": "You",
+                                    "name_color": "#6143CF",
+                                    "avatar_id": "student",
+                                    "is_player": true
+                                },
+                                {
+                                    "id": "sp_cesare2",
+                                    "type": "speech",
+                                    "visible": false,
+                                    "content": "Well, honestly I am struggling a little bit with them, but I think I can have them done by tomorrow!",
+                                    "name": "Cesare",
+                                    "name_color": "#6143CF",
+                                    "avatar_id": "cesare"
+                                },
+                                {
+                                    "id": "sp_student3",
+                                    "type": "speech",
+                                    "visible": false,
+                                    "content": "Okay, I will contact you back then around that time!",
+                                    "name": "You",
+                                    "name_color": "#6143CF",
+                                    "avatar_id": "student",
+                                    "is_player": true
+                                },
+                                {
+                                    "id": "sp_cesare3",
+                                    "type": "speech",
+                                    "visible": false,
+                                    "content": "Bye!",
+                                    "name": "Cesare",
+                                    "name_color": "#116592",
+                                    "avatar_id": "cesare",
+                                    "answer_options": [
+                                        {
+                                            "type": "next",
+                                            "events": [
+                                                {
+                                                    "type": "hide_object",
+                                                    "target": "fetch_characters1"
+                                                },
+                                                {
+                                                    "type": "set_variable",
+                                                    "variable": "step_plannertimer",
+                                                    "value": 14
+                                                },
+                                                {
+                                                    "type": "set_variable",
+                                                    "variable": "characters_asked_first_time",
+                                                    "value": true
+                                                },
+                                                {
+                                                    "type": "set_variable",
+                                                    "variable": "characters_second_fetch",
+                                                    "value": true,
+                                                    "delay": 10000
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                }                                                                                                                                                                                                                                                                                                                                                                              
+                            ]
+                        }
+                    ],
+                    "events": [
+                        {
+                            "type": "goto_dialogue",
+                            "target": "sp_cesare1",
+                            "delay": 2000,
+                            "keep_others": true
+                        },
+                        {
+                            "type": "show_object",
+                            "target": "cesare",
+                            "delay": 2000
+                        },
+                        {
+                            "type": "goto_dialogue",
+                            "target": "sp_student1",
+                            "delay": 5000,
+                            "keep_others": true
+                        },
+                        {
+                            "type": "goto_dialogue",
+                            "target": "sp_student2",
+                            "delay": 6000,
+                            "keep_others": true
+                        },
+                        {
+                            "type": "goto_dialogue",
+                            "target": "sp_cesare2",
+                            "delay": 9000,
+                            "keep_others": true
+                        },
+                        {
+                            "type": "goto_dialogue",
+                            "target": "sp_student3",
+                            "delay": 12000,
+                            "keep_others": true
+                        },
+                        {
+                            "type": "goto_dialogue",
+                            "target": "sp_cesare3",
+                            "delay": 15000,
+                            "keep_others": true
+                        }
+                    ]
+                },
+                {
+                    "id": "fetch_characters2",
+                    "type": "scrollingdialogue",
+                    "x": "20%",
+                    "y": "23%",
+                    "z": "10",                    
+                    "width": "60%",
+                    "height": "70%",
+                    "visible": false,
+                    "objects": [
+                        {
+                            "id": "top",
+                            "type": "sprite",
+                            "width": "88%",
+                            "visible": true,
+                            "text": "<h1>Phone is ringing...</h1><p style='font-size: 1.2vw'>Cesare was vague about what he was struggling with. He promised to provide new material this day.</p>"
+                        },
+                        {
+                            "id": "avatars",
+                            "type": "avatars",
+                            "visible": true,
+                            "objects": [
+                                {
+                                    "id": "student",
+                                    "name": "student",
+                                    "img": "/project/img/avatars/student.png"
+                                },
+                                {
+                                    "id": "cesare1",
+                                    "name": "cesare",
+                                    "img": "/project/img/avatars/cesare.png",
+                                    "visible": false
+                                }
+                            ]
+                        },
+                        {
+                            "id": "texts",
+                            "type": "texts",
+                            "text_size": "15px",
+                            "width": "90%",
+                            "height": "80%",
+                            "background": "#DDFFE0",
+                            "visible": true,
+                            "dialogue": [
+                                {
+                                    "id": "sp_cesare1",
+                                    "type": "speech",
+                                    "visible": false,
+                                    "content": "&#91; Groans a little &#93; He.. Hello [Name]!",
+                                    "name": "Cesare",
+                                    "name_color": "#116592",
+                                    "avatar_id": "cesare1"
+                                },
+                                {
+                                    "id": "sp_student1",
+                                    "type": "thought",
+                                    "visible": false,
+                                    "content": "That does not sound good...",
+                                    "name": "You",
+                                    "name_color": "#6143CF",
+                                    "avatar_id": "student",
+                                    "is_player": true
+                                },
+                                {
+                                    "id": "sp_student2",
+                                    "type": "speech",
+                                    "visible": false,
+                                    "content": "Hi, how's everything going?",
+                                    "name": "You",
+                                    "name_color": "#6143CF",
+                                    "avatar_id": "student",
+                                    "is_player": true
+                                },
+                                {
+                                    "id": "sp_cesare2",
+                                    "type": "speech",
+                                    "visible": false,
+                                    "content": "Well to be honest...",
+                                    "name": "Cesare",
+                                    "name_color": "#116592",
+                                    "avatar_id": "cesare1"
+                                },
+                                {
+                                    "id": "sp_cesare3",
+                                    "type": "speech",
+                                    "visible": false,
+                                    "content": "Remember that I told about the psychologist?",
+                                    "name": "Cesare",
+                                    "name_color": "#116592",
+                                    "avatar_id": "cesare1"
+                                },
+                                {
+                                    "id": "sp_student3",
+                                    "type": "speech",
+                                    "visible": false,
+                                    "content": "Uh-huh...",
+                                    "name": "You",
+                                    "name_color": "#6143CF",
+                                    "avatar_id": "student",
+                                    "is_player": true
+                                },
+                                {
+                                    "id": "sp_cesare4",
+                                    "type": "speech",
+                                    "visible": false,
+                                    "content": "Okay good... So I am afraid I have some relapse happening right now.",
+                                    "name": "Cesare",
+                                    "name_color": "#116592",
+                                    "avatar_id": "cesare1"
+                                },
+                                {
+                                    "id": "sp_cesare5",
+                                    "type": "speech",
+                                    "visible": false,
+                                    "content": "And... I am afraid that I won't be able to finish the characters.",
+                                    "name": "Cesare",
+                                    "name_color": "#116592",
+                                    "avatar_id": "cesare1"
+                                },
+                                {
+                                    "id": "sp_student4",
+                                    "type": "speech",
+                                    "visible": false,
+                                    "content": "Oof, okay. I am sorry to hear that. No worries. I will take over that task!",
+                                    "name": "You",
+                                    "name_color": "#6143CF",
+                                    "avatar_id": "student",
+                                    "is_player": true
+                                },
+                                {
+                                    "id": "sp_cesare6",
+                                    "type": "speech",
+                                    "visible": false,
+                                    "content": "Okay, thanks!.",
+                                    "name": "Cesare",
+                                    "name_color": "#116592",
+                                    "avatar_id": "cesare1"
+                                },
+                                {
+                                    "id": "sp_student5",
+                                    "type": "speech",
+                                    "visible": false,
+                                    "content": "Hopefully you're feeling better soon! But take your time!",
+                                    "name": "You",
+                                    "name_color": "#6143CF",
+                                    "avatar_id": "student",
+                                    "is_player": true
+                                },
+                                {
+                                    "id": "sp_cesare7",
+                                    "type": "speech",
+                                    "visible": false,
+                                    "content": "Thanks! Bye.",
+                                    "name": "Cesare",
+                                    "name_color": "#116592",
+                                    "avatar_id": "cesare1",
+                                    "answer_options": [
+                                        {
+                                            "type": "next",
+                                            "events": [
+                                                {
+                                                    "type": "hide_object",
+                                                    "target": "fetch_characters2"
+                                                },
+                                                {
+                                                    "type": "set_variable",
+                                                    "variable": "step_plannertimer",
+                                                    "value": 14
+                                                },
+                                                {
+                                                    "type": "set_variable",
+                                                    "variable": "characters_asked_seccond_time",
+                                                    "value": true
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                }                                                                                                                                                                                                                                                                                                                                                                             
+                            ]
+                        }
+                    ],
+                    "events": [
+                        {
+                            "type": "goto_dialogue",
+                            "target": "sp_cesare1",
+                            "delay": 2000,
+                            "keep_others": true
+                        },
+                        {
+                            "type": "show_object",
+                            "target": "cesare1",
+                            "delay": 2000
+                        },
+                        {
+                            "type": "goto_dialogue",
+                            "target": "sp_student1",
+                            "delay": 5000,
+                            "keep_others": true
+                        },
+                        {
+                            "type": "goto_dialogue",
+                            "target": "sp_student2",
+                            "delay": 6000,
+                            "keep_others": true
+                        },
+                        {
+                            "type": "goto_dialogue",
+                            "target": "sp_cesare2",
+                            "delay": 9000,
+                            "keep_others": true
+                        },
+                        {
+                            "type": "goto_dialogue",
+                            "target": "sp_cesare3",
+                            "delay": 11000,
+                            "keep_others": true
+                        },
+                        {
+                            "type": "goto_dialogue",
+                            "target": "sp_student3",
+                            "delay": 14000,
+                            "keep_others": true
+                        },
+                        {
+                            "type": "goto_dialogue",
+                            "target": "sp_cesare4",
+                            "delay": 17000,
+                            "keep_others": true
+                        },
+                        {
+                            "type": "goto_dialogue",
+                            "target": "sp_cesare5",
+                            "delay": 18000,
+                            "keep_others": true
+                        },
+                        {
+                            "type": "goto_dialogue",
+                            "target": "sp_student4",
+                            "delay": 21000,
+                            "keep_others": true
+                        },
+                        {
+                            "type": "goto_dialogue",
+                            "target": "sp_cesare6",
+                            "delay": 24000,
+                            "keep_others": true
+                        },
+                        {
+                            "type": "goto_dialogue",
+                            "target": "sp_student5",
+                            "delay": 27000,
+                            "keep_others": true
+                        },
+                        {
+                            "type": "goto_dialogue",
+                            "target": "sp_cesare7",
+                            "delay": 30000,
+                            "keep_others": true
+                        }
+                    ]
+                },
+                {
+                    "id": "fetch_events1",
+                    "type": "scrollingdialogue",
+                    "x": "20%",
+                    "y": "23%",
+                    "z": "10",                    
+                    "width": "60%",
+                    "height": "70%",
+                    "visible": false,
+                    "objects": [
+                        {
+                            "id": "top",
+                            "type": "sprite",
+                            "width": "88%",
+                            "visible": true,
+                            "text": "<h1>Phone is ringing...</h1><p style='font-size: 1.2vw'>Julian takes his time to answer the call. You hope he has the ideas for the events ready.</p>"
+                        },
+                        {
+                            "id": "avatars",
+                            "type": "avatars",
+                            "visible": true,
+                            "objects": [
+                                {
+                                    "id": "student",
+                                    "name": "student",
+                                    "img": "/project/img/avatars/student.png"
+                                },
+                                {
+                                    "id": "julian",
+                                    "name": "julian",
+                                    "img": "/project/img/avatars/julian.png",
+                                    "visible": false
+                                }
+                            ]
+                        },
+                        {
+                            "id": "texts",
+                            "type": "texts",
+                            "text_size": "15px",
+                            "width": "90%",
+                            "height": "80%",
+                            "background": "#DDFFE0",
+                            "visible": true,
+                            "dialogue": [
+                                {
+                                    "id": "sp_student1",
+                                    "type": "thought",
+                                    "visible": false,
+                                    "content": "Hopefully his drunkass mind has seen some sense since last time.",
+                                    "name": "You",
+                                    "name_color": "#6143CF",
+                                    "avatar_id": "student",
+                                    "is_player": true
+                                },
+                                {
+                                    "id": "sp_julian1",
+                                    "type": "speech",
+                                    "visible": false,
+                                    "content": "Yoo man! How are you doing!",
+                                    "name": "Julian",
+                                    "name_color": "#632B30",
+                                    "avatar_id": "julian"
+                                },
+                                {
+                                    "id": "sp_student2",
+                                    "type": "speech",
+                                    "visible": false,
+                                    "content": "Hi! Busy as always!",
+                                    "name": "You",
+                                    "name_color": "#6143CF",
+                                    "avatar_id": "student",
+                                    "is_player": true
+                                },
+                                {
+                                    "id": "sp_student3",
+                                    "type": "speech",
+                                    "visible": false,
+                                    "content": "Do you by any chance have already had a look at the events?",
+                                    "name": "You",
+                                    "name_color": "#6143CF",
+                                    "avatar_id": "student",
+                                    "is_player": true
+                                },
+                                {
+                                    "id": "sp_julian2_relaxed",
+                                    "type": "speech",
+                                    "visible": false,
+                                    "content": "Well you know, I first started by doing some reading. Listened to Lisa for once.",
+                                    "name": "Julian",
+                                    "name_color": "#632B30",
+                                    "avatar_id": "julian"
+                                },
+                                {
+                                    "id": "sp_student4_relaxed",
+                                    "type": "speech",
+                                    "visible": false,
+                                    "content": "So...",
+                                    "name": "You",
+                                    "name_color": "#6143CF",
+                                    "avatar_id": "student",
+                                    "is_player": true
+                                },
+                                {
+                                    "id": "sp_julian3_relaxed",
+                                    "type": "speech",
+                                    "visible": false,
+                                    "content": "I have some rough sketches, but I will finilize them this afternoon. I understand that they're important for the group project.",
+                                    "name": "Julian",
+                                    "name_color": "#632B30",
+                                    "avatar_id": "julian"
+                                },
+                                {
+                                    "id": "sp_student5_relaxed",
+                                    "type": "speech",
+                                    "visible": false,
+                                    "content": "Okay, I will call you back tomorrow if I don't have them by then, if that's okay.",
+                                    "name": "You",
+                                    "name_color": "#6143CF",
+                                    "avatar_id": "student",
+                                    "is_player": true
+                                },
+                                {
+                                    "id": "sp_julian4_relaxed",
+                                    "type": "speech",
+                                    "visible": false,
+                                    "content": "Yeah sure! See ya.",
+                                    "name": "Julian",
+                                    "name_color": "#632B30",
+                                    "avatar_id": "julian",
+                                    "answer_options": [
+                                        {
+                                            "type": "next",
+                                            "events": [
+                                                {
+                                                    "type": "hide_object",
+                                                    "target": "fetch_events1"
+                                                },
+                                                {
+                                                    "type": "set_variable",
+                                                    "variable": "step_plannertimer",
+                                                    "value": 14
+                                                },
+                                                {
+                                                    "type": "set_variable",
+                                                    "variable": "events_asked_first_time",
+                                                    "value": true
+                                                },
+                                                {
+                                                    "type": "set_variable",
+                                                    "variable": "events_second_fetch",
+                                                    "value": true,
+                                                    "delay": 10000
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "id": "sp_julian2_angry",
+                                    "type": "speech",
+                                    "visible": false,
+                                    "content": "Really [Name]?! First you patronise me in the group, and now you can't wait for me to send some stuff.",
+                                    "name": "Julian",
+                                    "name_color": "#632B30",
+                                    "avatar_id": "julian"
+                                },
+                                {
+                                    "id": "sp_student4_angry",
+                                    "type": "speech",
+                                    "visible": false,
+                                    "content": "Which means that you haven't done anything yet?",
+                                    "name": "You",
+                                    "name_color": "#6143CF",
+                                    "avatar_id": "student",
+                                    "is_player": true
+                                },
+                                {
+                                    "id": "sp_julian3_angry",
+                                    "type": "speech",
+                                    "visible": false,
+                                    "content": "As YOU said, I first started by doing some reading. But I think I will have them done by tomorrow.",
+                                    "name": "Julian",
+                                    "name_color": "#632B30",
+                                    "avatar_id": "julian"
+                                },
+                                {
+                                    "id": "sp_student5_angry",
+                                    "type": "speech",
+                                    "visible": false,
+                                    "content": "Okay, I will call you back tomorrow if I don't have them by then, if that's okay.",
+                                    "name": "You",
+                                    "name_color": "#6143CF",
+                                    "avatar_id": "student",
+                                    "is_player": true
+                                },
+                                {
+                                    "id": "sp_julian4_angry",
+                                    "type": "speech",
+                                    "visible": false,
+                                    "content": "Still not that patient, are you?! But sure. See ya.",
+                                    "name": "Julian",
+                                    "name_color": "#632B30",
+                                    "avatar_id": "julian",
+                                    "answer_options": [
+                                        {
+                                            "type": "next",
+                                            "events": [
+                                                {
+                                                    "type": "hide_object",
+                                                    "target": "fetch_events1"
+                                                },
+                                                {
+                                                    "type": "set_variable",
+                                                    "variable": "step_plannertimer",
+                                                    "value": 14
+                                                },
+                                                {
+                                                    "type": "set_variable",
+                                                    "variable": "events_asked_first_time",
+                                                    "value": true
+                                                },
+                                                {
+                                                    "type": "set_variable",
+                                                    "variable": "events_second_fetch",
+                                                    "value": true,
+                                                    "delay": 10000
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                }                                                                                                                                                                                                                                                                                                                                                                           
+                            ]
+                        }
+                    ],
+                    "events": [
+                        {
+                            "type": "goto_dialogue",
+                            "target": "sp_student1",
+                            "delay": 2000,
+                            "keep_others": true
+                        },
+                        {
+                            "type": "show_object",
+                            "target": "julian",
+                            "delay": 5000
+                        },
+                        {
+                            "type": "goto_dialogue",
+                            "target": "sp_julian1",
+                            "delay": 5000,
+                            "keep_others": true
+                        },
+                        {
+                            "type": "goto_dialogue",
+                            "target": "sp_student2",
+                            "delay": 8000,
+                            "keep_others": true
+                        },
+                        {
+                            "type": "goto_dialogue",
+                            "target": "sp_student3",
+                            "delay": 9000,
+                            "keep_others": true
+                        },
+                        {
+                            "type": "goto_dialogue",
+                            "target": "sp_julian2_relaxed",
+                            "delay": 12000,
+                            "keep_others": true,
+                            "condition": "!variables.reprimand"
+                        },
+                        {
+                            "type": "goto_dialogue",
+                            "target": "sp_student4_relaxed",
+                            "delay": 15000,
+                            "keep_others": true,
+                            "condition": "!variables.reprimand"
+                        },
+                        {
+                            "type": "goto_dialogue",
+                            "target": "sp_julian3_relaxed",
+                            "delay": 19000,
+                            "keep_others": true,
+                            "condition": "!variables.reprimand"
+                        },
+                        {
+                            "type": "goto_dialogue",
+                            "target": "sp_student5_relaxed",
+                            "delay": 22000,
+                            "keep_others": true,
+                            "condition": "!variables.reprimand"
+                        },
+                        {
+                            "type": "goto_dialogue",
+                            "target": "sp_julian4_relaxed",
+                            "delay": 25000,
+                            "keep_others": true,
+                            "condition": "!variables.reprimand"
+                        },
+                        {
+                            "type": "goto_dialogue",
+                            "target": "sp_julian2_angry",
+                            "delay": 12000,
+                            "keep_others": true,
+                            "condition": "variables.reprimand"
+                        },
+                        {
+                            "type": "goto_dialogue",
+                            "target": "sp_student4_angry",
+                            "delay": 15000,
+                            "keep_others": true,
+                            "condition": "variables.reprimand"
+                        },
+                        {
+                            "type": "goto_dialogue",
+                            "target": "sp_julian3_angry",
+                            "delay": 19000,
+                            "keep_others": true,
+                            "condition": "variables.reprimand"
+                        },
+                        {
+                            "type": "goto_dialogue",
+                            "target": "sp_student5_angry",
+                            "delay": 22000,
+                            "keep_others": true,
+                            "condition": "variables.reprimand"
+                        },
+                        {
+                            "type": "goto_dialogue",
+                            "target": "sp_julian4_angry",
+                            "delay": 25000,
+                            "keep_others": true,
+                            "condition": "variables.reprimand"
+                        }
+                    ]
+                },
+                {
+                    "id": "fetch_events2",
+                    "type": "scrollingdialogue",
+                    "x": "20%",
+                    "y": "23%",
+                    "z": "10",                    
+                    "width": "60%",
+                    "height": "70%",
+                    "visible": false,
+                    "objects": [
+                        {
+                            "id": "top",
+                            "type": "sprite",
+                            "width": "88%",
+                            "visible": true,
+                            "text": "<h1>Phone is ringing...</h1><p style='font-size: 1.2vw'>Julian again takes his time to answer the call.</p>"
+                        },
+                        {
+                            "id": "avatars",
+                            "type": "avatars",
+                            "visible": true,
+                            "objects": [
+                                {
+                                    "id": "student",
+                                    "name": "student",
+                                    "img": "/project/img/avatars/student.png"
+                                }
+                            ]
+                        },
+                        {
+                            "id": "texts",
+                            "type": "texts",
+                            "text_size": "15px",
+                            "width": "90%",
+                            "height": "80%",
+                            "background": "#DDFFE0",
+                            "visible": true,
+                            "dialogue": [
+                                {
+                                    "id": "sp_student1",
+                                    "type": "thought",
+                                    "visible": false,
+                                    "content": "I hope that he has something done. Time is going way too quickly.",
+                                    "name": "You",
+                                    "name_color": "#6143CF",
+                                    "avatar_id": "student",
+                                    "is_player": true
+                                },
+                                {
+                                    "id": "sp_student2",
+                                    "type": "thought",
+                                    "visible": false,
+                                    "content": "He does not answer his phone.",
+                                    "name": "You",
+                                    "name_color": "#6143CF",
+                                    "avatar_id": "student",
+                                    "is_player": true
+                                },
+                                {
+                                    "id": "sp_student3_already_asked_cesare",
+                                    "type": "thought",
+                                    "visible": false,
+                                    "content": "I better contact Lisa about both the characters and Julian's behaviour.",
+                                    "name": "You",
+                                    "name_color": "#6143CF",
+                                    "avatar_id": "student",
+                                    "is_player": true,
+                                    "answer_options": [
+                                        {
+                                            "type": "next",
+                                            "events": [
+                                                {
+                                                    "type": "hide_object",
+                                                    "target": "fetch_events2"
+                                                },
+                                                {
+                                                    "type": "set_variable",
+                                                    "variable": "step_plannertimer",
+                                                    "value": 14
+                                                },
+                                                {
+                                                    "type": "set_variable",
+                                                    "variable": "events_asked_second_time",
+                                                    "value": true
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "id": "sp_student3_ask_cesare",
+                                    "type": "thought",
+                                    "visible": false,
+                                    "content": "I better contact Cesare first about the characters. Afterwards I should contact Lisa.",
+                                    "name": "You",
+                                    "name_color": "#632B30",
+                                    "avatar_id": "student",
+                                    "is_player": true,
+                                    "answer_options": [
+                                        {
+                                            "type": "next",
+                                            "events": [
+                                                {
+                                                    "type": "hide_object",
+                                                    "target": "fetch_events2"
+                                                },
+                                                {
+                                                    "type": "set_variable",
+                                                    "variable": "step_plannertimer",
+                                                    "value": 14
+                                                },
+                                                {
+                                                    "type": "set_variable",
+                                                    "variable": "events_asked_second_time",
+                                                    "value": true
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                }                                                                                                                                                                                                                                                                                                                                                                         
+                            ]
+                        }
+                    ],
+                    "events": [
+                        {
+                            "type": "goto_dialogue",
+                            "target": "sp_student1",
+                            "delay": 2000,
+                            "keep_others": true
+                        },
+                        {
+                            "type": "goto_dialogue",
+                            "target": "sp_student2",
+                            "delay": 6000,
+                            "keep_others": true
+                        },
+                        {
+                            "type": "goto_dialogue",
+                            "target": "sp_student3_already_asked_cesare",
+                            "delay": 8000,
+                            "keep_others": true,
+                            "condition": "variables.characters_asked_seccond_time == true"
+                        },
+                        {
+                            "type": "goto_dialogue",
+                            "target": "sp_student3_ask_cesare",
+                            "delay": 8000,
+                            "keep_others": true,
+                            "condition": "!variables.characters_asked_seccond_time"
+                        }
+                    ]
+                },
+                {
+                    "id": "lisa_problems",
+                    "type": "scrollingdialogue",
+                    "x": "20%",
+                    "y": "23%",
+                    "z": "10",                    
+                    "width": "60%",
+                    "height": "70%",
+                    "visible": false,
+                    "objects": [
+                        {
+                            "id": "top",
+                            "type": "sprite",
+                            "width": "88%",
+                            "visible": true,
+                            "text": "<h1>Videocall with Lisa</h1><p style='font-size: 1.2vw'>You've updated Lisa about your progression and the problems you encountered.</p>"
+                        },
+                        {
+                            "id": "avatars",
+                            "type": "avatars",
+                            "visible": true,
+                            "objects": [
+                                {
+                                    "id": "student",
+                                    "name": "student",
+                                    "img": "/project/img/avatars/student.png"
+                                },
+                                {
+                                    "id": "lisa",
+                                    "name": "lisa",
+                                    "img": "/project/img/avatars/lisa.png"
+                                }
+                            ]
+                        },
+                        {
+                            "id": "texts",
+                            "type": "texts",
+                            "text_size": "15px",
+                            "width": "90%",
+                            "height": "80%",
+                            "background": "#DDFFE0",
+                            "visible": true,
+                            "dialogue": [
+                                {
+                                    "id": "sp_lisa1",
+                                    "type": "speech",
+                                    "visible": false,
+                                    "content": "So effectively we're missing two group members now...",
+                                    "name": "Lisa",
+                                    "name_color": "#F5B841",
+                                    "avatar_id": "lisa"
+                                },
+                                {
+                                    "id": "sp_student1",
+                                    "type": "speech",
+                                    "visible": false,
+                                    "content": "And two quite big tasks left to be done.",
+                                    "name": "You",
+                                    "name_color": "#6143CF",
+                                    "avatar_id": "student",
+                                    "is_player": true
+                                },
+                                {
+                                    "id": "sp_lisa2",
+                                    "type": "speech",
+                                    "visible": false,
+                                    "content": "Ow man this sucks so hard. I mean Cesare can't do anything about it, but Julian!",
+                                    "name": "Lisa",
+                                    "name_color": "#F5B841",
+                                    "avatar_id": "lisa"
+                                },
+                                {
+                                    "id": "sp_lisa3",
+                                    "type": "speech",
+                                    "visible": false,
+                                    "content": "So what are we going to do about this?",
+                                    "name": "Lisa",
+                                    "name_color": "#F5B841",
+                                    "avatar_id": "lisa",
+                                    "answer_timer": {
+                                        "duration": 5000,
+                                        "default_option_index": 1
+                                    },
+                                    "answer_options": [
+                                        {
+                                            "content": "[ Contact teacher and redivide tasks ]",
+                                            "events": [
+                                                {
+                                                    "type": "show_object",
+                                                    "target": "task_redevision"
+                                                },
+                                                {
+                                                    "type": "hide_object",
+                                                    "target": "lisa_problems"
+                                                },
+                                                {
+                                                    "type": "set_variable",
+                                                    "variable": "contact_teacher_now",
+                                                    "value": true
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "content": "[ Only redivide tasks ]",
+                                            "events": [
+                                                {
+                                                    "type": "show_object",
+                                                    "target": "task_redevision"
+                                                },
+                                                {
+                                                    "type": "hide_object",
+                                                    "target": "lisa_problems"
+                                                },
+                                                {
+                                                    "type": "set_variable",
+                                                    "variable": "contact_teacher_later",
+                                                    "value": true
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                }                                                                                                                                                                                                                                                                                                                                                                      
+                            ]
+                        }
+                    ],
+                    "events": [
+                        {
+                            "type": "goto_dialogue",
+                            "target": "sp_lisa1",
+                            "delay": 2000,
+                            "keep_others": true
+                        },
+                        {
+                            "type": "goto_dialogue",
+                            "target": "sp_student1",
+                            "delay": 5000,
+                            "keep_others": true
+                        },
+                        {
+                            "type": "goto_dialogue",
+                            "target": "sp_lisa2",
+                            "delay": 8000,
+                            "keep_others": true
+                        },
+                        {
+                            "type": "goto_dialogue",
+                            "target": "sp_lisa3",
+                            "delay": 9000,
+                            "keep_others": true
+                        }
+                    ]
+                },
+                {
+                    "id": "task_redevision",
+                    "type": "scrollingdialogue",
+                    "x": "20%",
+                    "y": "23%",
+                    "z": "10",                    
+                    "width": "60%",
+                    "height": "70%",
+                    "visible": false,
+                    "objects": [
+                        {
+                            "id": "top",
+                            "type": "sprite",
+                            "width": "88%",
+                            "visible": true,
+                            "text": "<h1>Videocall with Lisa</h1><p style='font-size: 1.2vw'>You've updated Lisa about your progression and the problems you encountered.</p>"
+                        },
+                        {
+                            "id": "avatars",
+                            "type": "avatars",
+                            "visible": true,
+                            "objects": [
+                                {
+                                    "id": "student",
+                                    "name": "student",
+                                    "img": "/project/img/avatars/student.png"
+                                },
+                                {
+                                    "id": "lisa",
+                                    "name": "lisa",
+                                    "img": "/project/img/avatars/lisa.png"
+                                }
+                            ]
+                        },
+                        {
+                            "id": "texts",
+                            "type": "texts",
+                            "text_size": "15px",
+                            "width": "90%",
+                            "height": "80%",
+                            "background": "#DDFFE0",
+                            "visible": true,
+                            "dialogue": [
+                                {
+                                    "id": "sp_lisa1",
+                                    "type": "speech",
+                                    "visible": false,
+                                    "content": "Yeah that's probably the best...",
+                                    "name": "Lisa",
+                                    "name_color": "#F5B841",
+                                    "avatar_id": "lisa"
+                                },
+                                {
+                                    "id": "sp_lisa2",
+                                    "type": "speech",
+                                    "visible": false,
+                                    "content": "I will write most of the events and also write a report about it.",
+                                    "name": "Lisa",
+                                    "name_color": "#F5B841",
+                                    "avatar_id": "lisa"
+                                },
+                                {
+                                    "id": "sp_student1",
+                                    "type": "speech",
+                                    "visible": false,
+                                    "content": "That would be great!",
+                                    "name": "You",
+                                    "name_color": "#6143CF",
+                                    "avatar_id": "student",
+                                    "is_player": true
+                                },
+                                {
+                                    "id": "sp_lisa3",
+                                    "type": "speech",
+                                    "visible": false,
+                                    "content": "If you have time, can you write one or two events too? And the left over characters?",
+                                    "name": "Lisa",
+                                    "name_color": "#F5B841",
+                                    "avatar_id": "lisa"
+                                },
+                                {
+                                    "id": "sp_student2",
+                                    "type": "speech",
+                                    "visible": false,
+                                    "content": "I will see what I can do...",
+                                    "name": "You",
+                                    "name_color": "#6143CF",
+                                    "avatar_id": "student",
+                                    "is_player": true
+                                },
+                                {
+                                    "id": "sp_lisa4_contact_teacher",
+                                    "type": "speech",
+                                    "visible": false,
+                                    "content": "I will try to setup a videocall with our teacher later today. I will call your as soon as we are ready.",
+                                    "name": "Lisa",
+                                    "name_color": "#F5B841",
+                                    "avatar_id": "lisa"
+                                },
+                                {
+                                    "id": "sp_lisa4_contact_teacher_later",
+                                    "type": "speech",
+                                    "visible": false,
+                                    "content": "If anything goes wrong, we should probably notify our teacher about the problems.",
+                                    "name": "Lisa",
+                                    "name_color": "#F5B841",
+                                    "avatar_id": "lisa"
+                                },
+                                {
+                                    "id": "sp_student3",
+                                    "type": "speech",
+                                    "visible": false,
+                                    "content": "Yeah sure!",
+                                    "name": "You",
+                                    "name_color": "#6143CF",
+                                    "avatar_id": "student",
+                                    "is_player": true
+                                },
+                                {
+                                    "id": "sp_lisa5",
+                                    "type": "speech",
+                                    "visible": false,
+                                    "content": "I think we're set for now! See ya later.",
+                                    "name": "Lisa",
+                                    "name_color": "#F5B841",
+                                    "avatar_id": "lisa",
+                                    "answer_options": [
+                                        {
+                                            "type": "next",
+                                            "events": [
+                                                {
+                                                    "type": "set_variable",
+                                                    "variable": "task_redevision",
+                                                    "value": true
+                                                },
+                                                {
+                                                    "type": "show_object",
+                                                    "target": "contact_teacher_button",
+                                                    "condition": "variables.contact_teacher_later == true"
+                                                },
+                                                {
+                                                    "type": "goto_dialogue",
+                                                    "target": "contact_teacher_explanation",
+                                                    "condition": "variables.contact_teacher_later == true"
+                                                },
+                                                {
+                                                    "type": "show_object",
+                                                    "target": "contact_teacher",
+                                                    "delay": 5000,
+                                                    "condition": "variables.contact_teacher_now == true"
+                                                },
+                                                {
+                                                    "type": "set_variable",
+                                                    "variable": "step_plannertimer",
+                                                    "condition": "variables.contact_teacher_now == true",
+                                                    "value": 5,
+                                                    "delay": 5000
+                                                },
+                                                {
+                                                    "type": "hide_object",
+                                                    "target": "task_redevision"
+                                                },
+                                                {
+                                                    "type": "set_variable",
+                                                    "variable": "step_plannertimer",
+                                                    "value": 14
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                }                                                                                                                                                                                                                                                                                                                                                                        
+                            ]
+                        }
+                    ],
+                    "events": [
+                        {
+                            "type": "goto_dialogue",
+                            "target": "sp_lisa1",
+                            "delay": 2000,
+                            "keep_others": true
+                        },
+                        {
+                            "type": "goto_dialogue",
+                            "target": "sp_lisa2",
+                            "delay": 3000,
+                            "keep_others": true
+                        },
+                        {
+                            "type": "goto_dialogue",
+                            "target": "sp_student1",
+                            "delay": 6000,
+                            "keep_others": true
+                        },
+                        {
+                            "type": "goto_dialogue",
+                            "target": "sp_lisa3",
+                            "delay": 9000,
+                            "keep_others": true
+                        },
+                        {
+                            "type": "goto_dialogue",
+                            "target": "sp_student2",
+                            "delay": 12000,
+                            "keep_others": true
+                        },
+                        {
+                            "type": "goto_dialogue",
+                            "target": "sp_lisa4_contact_teacher",
+                            "delay": 15000,
+                            "keep_others": true,
+                            "condition": "variables.contact_teacher_now == true"
+                        },
+                        {
+                            "type": "goto_dialogue",
+                            "target": "sp_lisa4_contact_teacher_later",
+                            "delay": 15000,
+                            "keep_others": true,
+                            "condition": "variables.contact_teacher_later == true"
+                        },
+                        {
+                            "type": "goto_dialogue",
+                            "target": "sp_student3",
+                            "delay": 18000,
+                            "keep_others": true
+                        },
+                        {
+                            "type": "goto_dialogue",
+                            "target": "sp_lisa5",
+                            "delay": 21000,
+                            "keep_others": true
+                        }
+                    ]
+                },
+                {
+                    "id": "contact_teacher",
+                    "type": "scrollingdialogue",
+                    "x": "20%",
+                    "y": "23%",
+                    "z": "10",                    
+                    "width": "60%",
+                    "height": "70%",
+                    "visible": false,
+                    "objects": [
+                        {
+                            "id": "top",
+                            "type": "sprite",
+                            "width": "88%",
+                            "visible": true,
+                            "text": "<h1>Videocall with Lisa and your Teacher</h1><p style='font-size: 1.2vw'>Your teacher has been updated about the situation. Hopefully he will be able to help.</p>"
+                        },
+                        {
+                            "id": "avatars",
+                            "type": "avatars",
+                            "visible": true,
+                            "objects": [
+                                {
+                                    "id": "student1",
+                                    "name": "student",
+                                    "img": "/project/img/avatars/student.png",
+                                    "visible": false
+                                },
+                                {
+                                    "id": "lisa1",
+                                    "name": "lisa",
+                                    "img": "/project/img/avatars/lisa.png",
+                                    "visible": false
+                                },
+                                {
+                                    "id": "teacher",
+                                    "name": "teacher",
+                                    "img": "/project/img/avatars/teacher.png"
+                                }
+                            ]
+                        },
+                        {
+                            "id": "texts",
+                            "type": "texts",
+                            "text_size": "15px",
+                            "width": "90%",
+                            "height": "80%",
+                            "background": "#DDFFE0",
+                            "visible": true,
+                            "dialogue": [
+                                {
+                                    "id": "sp_student1_contact_imediately",
+                                    "type": "speech",
+                                    "visible": false,
+                                    "content": "Sorry, that I am later. I had still some other stuff to do.",
+                                    "name": "You",
+                                    "name_color": "#6143CF",
+                                    "avatar_id": "student1",
+                                    "is_player": true
+                                },
+                                {
+                                    "id": "sp_lisa1_contact_imediately",
+                                    "type": "speech",
+                                    "visible": false,
+                                    "content": "Haha, that's okay. I've already outlined the situation. So...",
+                                    "name": "Lisa",
+                                    "name_color": "#F5B841",
+                                    "avatar_id": "lisa1"
+                                },
+                                {
+                                    "id": "sp_lisa1_contact_later",
+                                    "type": "speech",
+                                    "visible": false,
+                                    "content": "Sorry, that I am later. I had still some other stuff to do.",
+                                    "name": "Lisa",
+                                    "name_color": "#F5B841",
+                                    "avatar_id": "lisa1"
+                                },
+                                {
+                                    "id": "sp_student1_contact_later",
+                                    "type": "speech",
+                                    "visible": false,
+                                    "content": "Haha, that's okay. I've already outlined the situation. So...",
+                                    "name": "You",
+                                    "name_color": "#6143CF",
+                                    "avatar_id": "student1",
+                                    "is_player": true
+                                },
+                                {
+                                    "id": "sp_teacher1",
+                                    "type": "speech",
+                                    "visible": false,
+                                    "content": "It's a nasty situation to encounter. I feel sorry for that.",
+                                    "name": "Teacher",
+                                    "name_color": "#DC6060",
+                                    "avatar_id": "teacher"
+                                },
+                                {
+                                    "id": "sp_teacher2",
+                                    "type": "speech",
+                                    "visible": false,
+                                    "content": "We can do multiple things.",
+                                    "name": "Teacher",
+                                    "name_color": "#DC6060",
+                                    "avatar_id": "teacher"
+                                },
+                                {
+                                    "id": "sp_teacher3",
+                                    "type": "speech",
+                                    "visible": false,
+                                    "content": "I can give you both some extra time, and drop the one-try rule for this course.",
+                                    "name": "Teacher",
+                                    "name_color": "#DC6060",
+                                    "avatar_id": "teacher"
+                                },
+                                {
+                                    "id": "sp_teacher4",
+                                    "type": "speech",
+                                    "visible": false,
+                                    "content": "The latter means that in a worst case scenario, you at least can redo this course.",
+                                    "name": "Teacher",
+                                    "name_color": "#DC6060",
+                                    "avatar_id": "teacher"
+                                },
+                                {
+                                    "id": "sp_student2",
+                                    "type": "speech",
+                                    "visible": false,
+                                    "content": "Okay, yeah that would alleviate at least some pressure in the long term.",
+                                    "name": "You",
+                                    "name_color": "#6143CF",
+                                    "avatar_id": "student1",
+                                    "is_player": true
+                                },
+                                {
+                                    "id": "sp_lisa2",
+                                    "type": "speech",
+                                    "visible": false,
+                                    "content": "That would help indeed!",
+                                    "name": "Lisa",
+                                    "name_color": "#F5B841",
+                                    "avatar_id": "lisa1"
+                                },
+                                {
+                                    "id": "sp_teacher5",
+                                    "type": "speech",
+                                    "visible": false,
+                                    "content": "Okay, best of luck with everything! Bye.",
+                                    "name": "Teacher",
+                                    "name_color": "#DC6060",
+                                    "avatar_id": "teacher"
+                                },
+                                {
+                                    "id": "sp_lisa3",
+                                    "type": "speech",
+                                    "visible": false,
+                                    "content": "Thank you! Bye.",
+                                    "name": "Lisa",
+                                    "name_color": "#F5B841",
+                                    "avatar_id": "lisa1",
+                                    "answer_options": [
+                                        {
+                                            "type": "next",
+                                            "events": [
+                                                {
+                                                    "type": "hide_object",
+                                                    "target": "contact_teacher"
+                                                },
+                                                {
+                                                    "type": "hide_object",
+                                                    "target": "contact_teacher_button"
+                                                },
+                                                {
+                                                    "type": "set_variable",
+                                                    "variable": "duration_week3",
+                                                    "value": 110000
+                                                },
+                                                {
+                                                    "type": "set_variable",
+                                                    "variable": "duration_week4",
+                                                    "value": 110000
+                                                },
+                                                {
+                                                    "type": "set_variable",
+                                                    "variable": "step_plannertimer",
+                                                    "value": 14
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                }                                                                                                                                                                                                                                                                                                                                                                       
+                            ]
+                        }
+                    ],
+                    "events": [
+                        {
+                            "type": "goto_dialogue",
+                            "target": "sp_student1_contact_imediately",
+                            "delay": 2000,
+                            "keep_others": true,
+                            "condition": "variables.contact_teacher_now == true"
+                        },
+                        {
+                            "type": "goto_dialogue",
+                            "target": "sp_lisa1_contact_imediately",
+                            "delay": 5000,
+                            "keep_others": true,
+                            "condition": "variables.contact_teacher_now == true"
+                        },
+                        {
+                            "type": "show_object",
+                            "target": "lisa1",
+                            "condition": "variables.contact_teacher_now == true"
+                        },
+                        {
+                            "type": "show_object",
+                            "target": "student1",
+                            "delay": 2000,
+                            "condition": "variables.contact_teacher_now == true"
+                        },
+                        {
+                            "type": "goto_dialogue",
+                            "target": "sp_lisa1_contact_later",
+                            "delay": 2000,
+                            "keep_others": true,
+                            "condition": "variables.contact_teacher_later == true"
+                        },
+                        {
+                            "type": "goto_dialogue",
+                            "target": "sp_student1_contact_later",
+                            "delay": 5000,
+                            "keep_others": true,
+                            "condition": "variables.contact_teacher_later == true"
+                        },
+                        {
+                            "type": "show_object",
+                            "target": "lisa1",
+                            "delay": 2000,
+                            "condition": "variables.contact_teacher_later == true"
+                        },
+                        {
+                            "type": "show_object",
+                            "target": "student1",
+                            "condition": "variables.contact_teacher_later == true"
+                        },
+                        {
+                            "type": "goto_dialogue",
+                            "target": "sp_teacher1",
+                            "delay": 8000,
+                            "keep_others": true
+                        },
+                        {
+                            "type": "goto_dialogue",
+                            "target": "sp_teacher2",
+                            "delay": 11000,
+                            "keep_others": true
+                        },
+                        {
+                            "type": "goto_dialogue",
+                            "target": "sp_teacher3",
+                            "delay": 14000,
+                            "keep_others": true
+                        },
+                        {
+                            "type": "goto_dialogue",
+                            "target": "sp_teacher4",
+                            "delay": 17000,
+                            "keep_others": true
+                        },
+                        {
+                            "type": "goto_dialogue",
+                            "target": "sp_student2",
+                            "delay": 20000,
+                            "keep_others": true
+                        },
+                        {
+                            "type": "goto_dialogue",
+                            "target": "sp_lisa2",
+                            "delay": 23000,
+                            "keep_others": true
+                        },
+                        {
+                            "type": "goto_dialogue",
+                            "target": "sp_teacher5",
+                            "delay": 26000,
+                            "keep_others": true
+                        },
+                        {
+                            "type": "goto_dialogue",
+                            "target": "sp_lisa3",
+                            "delay": 29000,
+                            "keep_others": true
+                        }
+                    ]
+                },
+                {
+                    "id": "future_task",
+                    "type": "scrollingdialogue",
+                    "x": "20%",
+                    "y": "15%",
+                    "z": 20,
+                    "overlay": {
+                        "visible": true
+                    },                    
+                    "width": "60%",
+                    "height": "70%",
+                    "visible": false,
+                    "objects": [
+                        {
+                            "id": "top",
+                            "type": "sprite",
+                            "width": "88%",
+                            "visible": true,
+                            "text": "<h1>The last week.</h1><p style='font-size: 1.2vw'>Julia surprises you in the library at school.</p>"
+                        },
+                        {
+                            "id": "avatars",
+                            "type": "avatars",
+                            "visible": true,
+                            "objects": [
+                                {
+                                    "id": "student",
+                                    "name": "student",
+                                    "img": "/project/img/avatars/student.png"
+                                },
+                                {
+                                    "id": "julia",
+                                    "name": "julia",
+                                    "img": "/project/img/avatars/julia.png"
+                                }
+                            ]
+                        },
+                        {
+                            "id": "texts",
+                            "type": "texts",
+                            "text_size": "15px",
+                            "width": "90%",
+                            "height": "80%",
+                            "background": "#DDFFE0",
+                            "visible": true,
+                            "dialogue": [
+                                {
+                                    "id": "sp_julia1",
+                                    "type": "speech",
+                                    "visible": false,
+                                    "content": "&#91; Hugs you from behind while you sit on your chair &#93;",
+                                    "name": "Julia",
+                                    "name_color": "#ab2e79",
+                                    "avatar_id": "julia"
+                                },
+                                {
+                                    "id": "sp_julia2",
+                                    "type": "speech",
+                                    "visible": false,
+                                    "content": "Surprise! Surprise! How's everything going?",
+                                    "name": "Julia",
+                                    "name_color": "#ab2e79",
+                                    "avatar_id": "julia"
+                                },
+                                {
+                                    
+                                    "id": "sp_student1",
+                                    "type": "speech",
+                                    "visible": false,
+                                    "content": "Well, luckily this course is not nessecary to finish the degree.",
+                                    "name": "You",
+                                    "name_color": "#6143CF",
+                                    "avatar_id": "student",
+                                    "is_player": true
+                                },
+                                {
+                                    "id": "sp_julia3",
+                                    "type": "speech",
+                                    "visible": false,
+                                    "content": "And that degree, is the most important thing, right?!",
+                                    "name": "Julia",
+                                    "name_color": "#ab2e79",
+                                    "avatar_id": "julia"
+                                },
+                                {
+                                    "id": "sp_julia4_house",
+                                    "type": "speech",
+                                    "visible": false,
+                                    "content": "So the real estate agent called today and proposed that we come to have look at the appartment this week.",
+                                    "name": "Julia",
+                                    "name_color": "#ab2e79",
+                                    "avatar_id": "julia"
+                                },
+                                {
+                                    "id": "sp_julia5_house",
+                                    "type": "speech",
+                                    "visible": false,
+                                    "content": "Can you free some time for that?",
+                                    "name": "Julia",
+                                    "name_color": "#ab2e79",
+                                    "avatar_id": "julia",
+                                    "answer_timer": {
+                                        "duration": 6000,
+                                        "default_option_index": 1
+                                    },
+                                    "answer_options": [
+                                        {
+                                            "content": "[ Inspect the house with Julia (20t) ]",
+                                            "events": [
+                                                {
+                                                    "type": "hide_object",
+                                                    "target": "future_task"
+                                                },
+                                                {
+                                                    "type": "set_variable",
+                                                    "variable": "future_goal_archieved",
+                                                    "value": true
+                                                },
+                                                {
+                                                    "type": "set_variable",
+                                                    "variable": "change_plannertimer",
+                                                    "value": 20000
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "content": "[ Do not inspect the house ]",
+                                            "events": [
+                                                {
+                                                    "type": "hide_object",
+                                                    "target": "future_task"
+                                                },
+                                                {
+                                                    "type": "set_variable",
+                                                    "variable": "future_goal_archieved",
+                                                    "value": false
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "id": "sp_julia4_job",
+                                    "type": "speech",
+                                    "visible": false,
+                                    "content": "You had a job interview this week, isn't it?",
+                                    "name": "Julia",
+                                    "name_color": "#ab2e79",
+                                    "avatar_id": "julia"
+                                },
+                                {
+                                    "id": "sp_julia5_job",
+                                    "type": "speech",
+                                    "visible": false,
+                                    "content": "Do you have still time for that?",
+                                    "name": "Julia",
+                                    "name_color": "#ab2e79",
+                                    "avatar_id": "julia",
+                                    "answer_timer": {
+                                        "duration": 6000,
+                                        "default_option_index": 1
+                                    },
+                                    "answer_options": [
+                                        {
+                                            "content": "[ Go to the job interview (20t) ]",
+                                            "events": [
+                                                {
+                                                    "type": "hide_object",
+                                                    "target": "future_task"
+                                                },
+                                                {
+                                                    "type": "set_variable",
+                                                    "variable": "future_goal_archieved",
+                                                    "value": true
+                                                },
+                                                {
+                                                    "type": "set_variable",
+                                                    "variable": "change_plannertimer",
+                                                    "value": 20000
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "content": "[ Do not go to the interview ]",
+                                            "events": [
+                                                {
+                                                    "type": "hide_object",
+                                                    "target": "future_task"
+                                                },
+                                                {
+                                                    "type": "set_variable",
+                                                    "variable": "future_goal_archieved",
+                                                    "value": false
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "id": "sp_julia4_degree",
+                                    "type": "speech",
+                                    "visible": false,
+                                    "content": "You had the application for your next degree planned this week right?",
+                                    "name": "Julia",
+                                    "name_color": "#ab2e79",
+                                    "avatar_id": "julia"
+                                },
+                                {
+                                    "id": "sp_julia5_degree",
+                                    "type": "speech",
+                                    "visible": false,
+                                    "content": "Do you have still time for that?",
+                                    "name": "Julia",
+                                    "name_color": "#ab2e79",
+                                    "avatar_id": "julia",
+                                    "answer_timer": {
+                                        "duration": 6000,
+                                        "default_option_index": 1
+                                    },
+                                    "answer_options": [
+                                        {
+                                            "content": "[ Apply for your next degree (20t) ]",
+                                            "events": [
+                                                {
+                                                    "type": "hide_object",
+                                                    "target": "future_task"
+                                                },
+                                                {
+                                                    "type": "set_variable",
+                                                    "variable": "future_goal_archieved",
+                                                    "value": true
+                                                },
+                                                {
+                                                    "type": "set_variable",
+                                                    "variable": "change_plannertimer",
+                                                    "value": 20000
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "content": "[ Do not apply for your next degree ]",
+                                            "events": [
+                                                {
+                                                    "type": "hide_object",
+                                                    "target": "future_task"
+                                                },
+                                                {
+                                                    "type": "set_variable",
+                                                    "variable": "future_goal_archieved",
+                                                    "value": false
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                }                                                                                                                                                                                                                                                                                                                                                                      
+                            ]
+                        }
+                    ],
+                    "events": [
+                        {
+                            "type": "goto_dialogue",
+                            "target": "sp_julia1",
+                            "delay": 2000,
+                            "keep_others": true
+                        },
+                        {
+                            "type": "goto_dialogue",
+                            "target": "sp_julia2",
+                            "delay": 4000,
+                            "keep_others": true
+                        },
+                        {
+                            "type": "goto_dialogue",
+                            "target": "sp_student1",
+                            "delay": 7000,
+                            "keep_others": true
+                        },
+                        {
+                            "type": "goto_dialogue",
+                            "target": "sp_julia3",
+                            "delay": 10000,
+                            "keep_others": true
+                        },
+                        {
+                            "type": "goto_dialogue",
+                            "target": "sp_julia4_house",
+                            "condition": "variables.future_aim_girlfriend == true",
+                            "delay": 13000,
+                            "keep_others": true
+                        },
+                        {
+                            "type": "goto_dialogue",
+                            "target": "sp_julia5_house",
+                            "condition": "variables.future_aim_girlfriend == true",
+                            "delay": 16000,
+                            "keep_others": true
+                        },
+                        {
+                            "type": "goto_dialogue",
+                            "target": "sp_julia4_job",
+                            "condition": "variables.future_aim_job == true",
+                            "delay": 13000,
+                            "keep_others": true
+                        },
+                        {
+                            "type": "goto_dialogue",
+                            "target": "sp_julia5_job",
+                            "condition": "variables.future_aim_job == true",
+                            "delay": 16000,
+                            "keep_others": true
+                        },
+                        {
+                            "type": "goto_dialogue",
+                            "target": "sp_julia4_degree",
+                            "condition": "variables.future_aim_degree == true",
+                            "delay": 13000,
+                            "keep_others": true
+                        },
+                        {
+                            "type": "goto_dialogue",
+                            "target": "sp_julia5_degree",
+                            "condition": "variables.future_aim_degree == true",
+                            "delay": 16000,
+                            "keep_others": true
+                        }
+                    ]
+                }
+            ],
+            "dialogue": [
+                {
+                    "id": "task_explanation",
+                    "type": "speech",
+                    "content": "The tasks for the project can be executed via this menu.",
+                    "visible": true,
+                    "x": "5%",
+                    "y": "4%",
+                    "z": 18,
+                    "answer_options": [
+                        {
+                            "type": "next",
+                            "events": [
+                                {
+                                    "type": "goto_dialogue",
+                                    "keep_others": false,
+                                    "target": "contact_explanation"
+                                },
+                                {
+                                    "type": "show_object",
+                                    "target": "contact_menu"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "id": "contact_explanation",
+                    "type": "speech",
+                    "content": "If people need to be contacted, this can be done via this phone.",
+                    "visible": false,
+                    "x": "5%",
+                    "y": "15%",
+                    "z": 18,
+                    "answer_options": [
+                        {
+                            "type": "next",
+                            "events": [
+                                {
+                                    "type": "goto_dialogue",
+                                    "keep_others": false,
+                                    "target": "progression_explanation"
+                                },
+                                {
+                                    "type": "show_object",
+                                    "target": "plannertimer"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "id": "progression_explanation",
+                    "type": "speech",
+                    "content": "This is the progression of time. Be careful. Executing tasks causes extra progression.",
+                    "visible": false,
+                    "speech_position": "topleft",
+                    "x": "50%",
+                    "y": "17%",
+                    "z": 18,
+                    "answer_options": [
+                        {
+                            "type": "next",
+                            "events": [
+                                {
+                                    "type": "hide_dialogue",
+                                    "target": "progression_explanation",
+                                    "keep_others": false
+                                },
+                                {
+                                    "type": "set_variable",
+                                    "variable": "is_running_week1",
+                                    "value": true
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "id": "contact_teacher_explanation",
+                    "type": "speech",
+                    "content": "The teacher can be contacted at any time via this button.",
+                    "visible": false,
+                    "x": "5%",
+                    "y": "28%",
+                    "z": 18,
+                    "answer_options": [
+                        {
+                            "type": "next",
+                            "events": [
+                                {
+                                    "type": "hide_dialogue",
+                                    "target": "contact_teacher_explanation",
+                                    "keep_others": false
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "id": "other_courses_explanation",
+                    "type": "speech",
+                    "content": "Other courses start to take up time as well (orange). Be careful in how you devide your time.",
+                    "visible": false,
+                    "speech_position": "topright",
+                    "x": "20%",
+                    "y": "17%",
+                    "z": 19,
+                    "overlay": {
+                        "visible": true,
+                        "y": "100px"
+                    },
+                    "answer_options": [
+                        {
+                            "type": "next",
+                            "events": [
+                                {
+                                    "type": "hide_dialogue",
+                                    "target": "other_courses_explanation",
+                                    "keep_others": false
+                                },
+                                {
+                                    "type": "set_variable",
+                                    "variable": "is_running_week3",
+                                    "value": true
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "id": "exceeded_time_week3",
+                    "type": "box",
+                    "visible": false,
+                    "x": "30%",
+                    "y": "38%",
+                    "z": 20,
+                    "overlay": {
+                        "visible": true
+                    },
+                    "width": "40%",
+                    "content": "<div style='margin: 20px 0 -20px 0; color: #FF8A43; text-align: center; font-weight: bold; font-size: 20px'>You have used all free time for week 3.</div>",
+                    "answer_options": [
+                        {
+                            "content": "[ Skip to next week ]",
+                            "events": [
+                                {
+                                    "type": "set_variable",
+                                    "variable": "exceeded_week3_course_time",
+                                    "value": false
+                                },
+                                {
+                                    "type": "set_variable",
+                                    "variable": "is_running_week4",
+                                    "value": true
+                                },
+                                {
+                                    "type": "hide_dialogue",
+                                    "target": "exceeded_time_week3"
+                                },
+                                {
+                                    "type": "show_object",
+                                    "target": "future_task"
+                                }
+                            ]
+                        },
+                        {
+                            "content": "[ Use time of other courses this week ]",
+                            "events": [
+                                {
+                                    "type": "set_variable",
+                                    "variable": "exceeded_week3_course_time",
+                                    "value": true
+                                },
+                                {
+                                    "type": "hide_dialogue",
+                                    "target": "exceeded_time_week3"
+                                },
+                                {
+                                    "type": "set_variable",
+                                    "variable": "is_running_week3",
+                                    "value": true
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "id": "exceeded_time_week4",
+                    "type": "box",
+                    "visible": false,
+                    "x": "30%",
+                    "y": "38%",
+                    "z": 20,
+                    "overlay": {
+                        "visible": true
+                    },
+                    "width": "40%",
+                    "content": "<div style='margin: 20px 0 -20px 0; color: #FF8A43; text-align: center; font-weight: bold; font-size: 20px'>You have used all free time for week 4.</div>",
+                    "answer_options": [
+                        {
+                            "content": "[ End this academic period ]",
+                            "events": [
+                                {
+                                    "type": "set_variable",
+                                    "variable": "exceeded_week4_course_time",
+                                    "value": false
+                                },
+                                {
+                                    "type": "hide_dialogue",
+                                    "target": "exceeded_time_week4"
+                                },
+                                {
+                                    "type": "goto_scene",
+                                    "target": "epilogue_graduation",
+                                    "condition": "!variables.exceeded_week3_course_time"
+                                },
+                                {
+                                    "type": "goto_scene",
+                                    "target": "epilogue_julia",
+                                    "condition": "variables.exceeded_week3_course_time"
+                                }
+                            ]
+                        },
+                        {
+                            "content": "[ Use time of other courses this week ]",
+                            "events": [
+                                {
+                                    "type": "set_variable",
+                                    "variable": "exceeded_week4_course_time",
+                                    "value": true
+                                },
+                                {
+                                    "type": "hide_dialogue",
+                                    "target": "exceeded_time_week4"
+                                },
+                                {
+                                    "type": "set_variable",
+                                    "variable": "is_running_week4",
+                                    "value": true
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}
